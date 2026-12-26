@@ -1,0 +1,1453 @@
+{
+ "language": "es",
+ "model": "small",
+ "text": "En este pueblo, a las 8 en punto, todo se congelan, nadie se mueve, ni una sola persona, ni una mano se levanta, ni un pie da un paso, todos se quedan quietos, 10 segundos exactos, siempre empieza igual. Las 8 en punto, el tiempo se detiene, todo el pueblo atrapado en un instante, mira la calle, nadie se mueve, la del puesto a medio saludo y aquel a mitad de un paso, ni las las hojas se atreven a caer. El niño se quedó a mitad de su patada. El balón sigue suspendido en el aire y las hojas, congeladas a su alrededor. Ni el viento se mueve. El reloj marca las ocho y se queda ahí, clavado, ni un segundo más. Mira las agujas, no piensan moverse y esa campana no va a sonar sola, pero algo se mueve entre la gente, una luz. Alguien sigue vivo en este pueblo. Ese eres tú. Sólo tú puedes moverte. Y tienes diez segundos. Rompe la regla. Corre. No mires atrás. Sube a la torre. Toca la campana. Antes de que llegue a cero. Ya casi la tiene. Ahora. Libres. La campana suena y el pueblo despierta, pero no vuelven a lo que estaban haciendo. Se giran. Todos te miran a ti y no parpadean. mañana a las ocho en punto te estarán esperando y esta vez vas a volver",
+ "words": [
+  {
+   "id": "w0",
+   "text": "En",
+   "start": 0.0,
+   "end": 0.36
+  },
+  {
+   "id": "w1",
+   "text": "este",
+   "start": 0.36,
+   "end": 0.54
+  },
+  {
+   "id": "w2",
+   "text": "pueblo,",
+   "start": 0.54,
+   "end": 0.84
+  },
+  {
+   "id": "w3",
+   "text": "a",
+   "start": 1.1,
+   "end": 1.18
+  },
+  {
+   "id": "w4",
+   "text": "las",
+   "start": 1.18,
+   "end": 1.36
+  },
+  {
+   "id": "w5",
+   "text": "8",
+   "start": 1.36,
+   "end": 1.56
+  },
+  {
+   "id": "w6",
+   "text": "en",
+   "start": 1.56,
+   "end": 1.74
+  },
+  {
+   "id": "w7",
+   "text": "punto,",
+   "start": 1.74,
+   "end": 2.0
+  },
+  {
+   "id": "w8",
+   "text": "todo",
+   "start": 2.34,
+   "end": 2.52
+  },
+  {
+   "id": "w9",
+   "text": "se",
+   "start": 2.52,
+   "end": 2.78
+  },
+  {
+   "id": "w10",
+   "text": "congelan,",
+   "start": 2.78,
+   "end": 3.38
+  },
+  {
+   "id": "w11",
+   "text": "nadie",
+   "start": 3.68,
+   "end": 4.08
+  },
+  {
+   "id": "w12",
+   "text": "se",
+   "start": 4.08,
+   "end": 4.34
+  },
+  {
+   "id": "w13",
+   "text": "mueve,",
+   "start": 4.34,
+   "end": 4.66
+  },
+  {
+   "id": "w14",
+   "text": "ni",
+   "start": 4.94,
+   "end": 5.22
+  },
+  {
+   "id": "w15",
+   "text": "una",
+   "start": 5.22,
+   "end": 5.46
+  },
+  {
+   "id": "w16",
+   "text": "sola",
+   "start": 5.46,
+   "end": 5.72
+  },
+  {
+   "id": "w17",
+   "text": "persona,",
+   "start": 5.72,
+   "end": 6.2
+  },
+  {
+   "id": "w18",
+   "text": "ni",
+   "start": 6.52,
+   "end": 6.68
+  },
+  {
+   "id": "w19",
+   "text": "una",
+   "start": 6.68,
+   "end": 6.84
+  },
+  {
+   "id": "w20",
+   "text": "mano",
+   "start": 6.84,
+   "end": 7.08
+  },
+  {
+   "id": "w21",
+   "text": "se",
+   "start": 7.08,
+   "end": 7.24
+  },
+  {
+   "id": "w22",
+   "text": "levanta,",
+   "start": 7.24,
+   "end": 7.76
+  },
+  {
+   "id": "w23",
+   "text": "ni",
+   "start": 8.02,
+   "end": 8.16
+  },
+  {
+   "id": "w24",
+   "text": "un",
+   "start": 8.16,
+   "end": 8.32
+  },
+  {
+   "id": "w25",
+   "text": "pie",
+   "start": 8.32,
+   "end": 8.54
+  },
+  {
+   "id": "w26",
+   "text": "da",
+   "start": 8.54,
+   "end": 8.74
+  },
+  {
+   "id": "w27",
+   "text": "un",
+   "start": 8.74,
+   "end": 8.9
+  },
+  {
+   "id": "w28",
+   "text": "paso,",
+   "start": 8.9,
+   "end": 9.12
+  },
+  {
+   "id": "w29",
+   "text": "todos",
+   "start": 9.46,
+   "end": 9.7
+  },
+  {
+   "id": "w30",
+   "text": "se",
+   "start": 9.7,
+   "end": 9.96
+  },
+  {
+   "id": "w31",
+   "text": "quedan",
+   "start": 9.96,
+   "end": 10.22
+  },
+  {
+   "id": "w32",
+   "text": "quietos,",
+   "start": 10.22,
+   "end": 10.9
+  },
+  {
+   "id": "w33",
+   "text": "10",
+   "start": 11.24,
+   "end": 11.58
+  },
+  {
+   "id": "w34",
+   "text": "segundos",
+   "start": 11.58,
+   "end": 11.98
+  },
+  {
+   "id": "w35",
+   "text": "exactos,",
+   "start": 11.98,
+   "end": 12.8
+  },
+  {
+   "id": "w36",
+   "text": "siempre",
+   "start": 12.94,
+   "end": 13.38
+  },
+  {
+   "id": "w37",
+   "text": "empieza",
+   "start": 13.38,
+   "end": 13.84
+  },
+  {
+   "id": "w38",
+   "text": "igual.",
+   "start": 13.84,
+   "end": 14.18
+  },
+  {
+   "id": "w39",
+   "text": "Las",
+   "start": 14.56,
+   "end": 14.7
+  },
+  {
+   "id": "w40",
+   "text": "8",
+   "start": 14.7,
+   "end": 15.08
+  },
+  {
+   "id": "w41",
+   "text": "en",
+   "start": 15.08,
+   "end": 15.32
+  },
+  {
+   "id": "w42",
+   "text": "punto,",
+   "start": 15.32,
+   "end": 15.78
+  },
+  {
+   "id": "w43",
+   "text": "el",
+   "start": 16.38,
+   "end": 16.54
+  },
+  {
+   "id": "w44",
+   "text": "tiempo",
+   "start": 16.54,
+   "end": 17.02
+  },
+  {
+   "id": "w45",
+   "text": "se",
+   "start": 17.02,
+   "end": 17.26
+  },
+  {
+   "id": "w46",
+   "text": "detiene,",
+   "start": 17.26,
+   "end": 17.7
+  },
+  {
+   "id": "w47",
+   "text": "todo",
+   "start": 17.98,
+   "end": 18.18
+  },
+  {
+   "id": "w48",
+   "text": "el",
+   "start": 18.18,
+   "end": 18.42
+  },
+  {
+   "id": "w49",
+   "text": "pueblo",
+   "start": 18.42,
+   "end": 18.76
+  },
+  {
+   "id": "w50",
+   "text": "atrapado",
+   "start": 18.76,
+   "end": 19.72
+  },
+  {
+   "id": "w51",
+   "text": "en",
+   "start": 19.72,
+   "end": 19.92
+  },
+  {
+   "id": "w52",
+   "text": "un",
+   "start": 19.92,
+   "end": 20.06
+  },
+  {
+   "id": "w53",
+   "text": "instante,",
+   "start": 20.06,
+   "end": 20.7
+  },
+  {
+   "id": "w54",
+   "text": "mira",
+   "start": 20.98,
+   "end": 21.24
+  },
+  {
+   "id": "w55",
+   "text": "la",
+   "start": 21.24,
+   "end": 21.42
+  },
+  {
+   "id": "w56",
+   "text": "calle,",
+   "start": 21.42,
+   "end": 21.7
+  },
+  {
+   "id": "w57",
+   "text": "nadie",
+   "start": 22.24,
+   "end": 22.58
+  },
+  {
+   "id": "w58",
+   "text": "se",
+   "start": 22.58,
+   "end": 22.84
+  },
+  {
+   "id": "w59",
+   "text": "mueve,",
+   "start": 22.84,
+   "end": 23.18
+  },
+  {
+   "id": "w60",
+   "text": "la",
+   "start": 23.42,
+   "end": 23.54
+  },
+  {
+   "id": "w61",
+   "text": "del",
+   "start": 23.54,
+   "end": 23.66
+  },
+  {
+   "id": "w62",
+   "text": "puesto",
+   "start": 23.66,
+   "end": 24.08
+  },
+  {
+   "id": "w63",
+   "text": "a",
+   "start": 24.08,
+   "end": 24.48
+  },
+  {
+   "id": "w64",
+   "text": "medio",
+   "start": 24.48,
+   "end": 24.74
+  },
+  {
+   "id": "w65",
+   "text": "saludo",
+   "start": 24.74,
+   "end": 25.24
+  },
+  {
+   "id": "w66",
+   "text": "y",
+   "start": 25.24,
+   "end": 25.64
+  },
+  {
+   "id": "w67",
+   "text": "aquel",
+   "start": 25.64,
+   "end": 26.08
+  },
+  {
+   "id": "w68",
+   "text": "a",
+   "start": 26.08,
+   "end": 26.36
+  },
+  {
+   "id": "w69",
+   "text": "mitad",
+   "start": 26.36,
+   "end": 26.6
+  },
+  {
+   "id": "w70",
+   "text": "de",
+   "start": 26.6,
+   "end": 26.92
+  },
+  {
+   "id": "w71",
+   "text": "un",
+   "start": 26.92,
+   "end": 27.06
+  },
+  {
+   "id": "w72",
+   "text": "paso,",
+   "start": 27.06,
+   "end": 27.42
+  },
+  {
+   "id": "w73",
+   "text": "ni",
+   "start": 27.64,
+   "end": 28.0
+  },
+  {
+   "id": "w74",
+   "text": "las",
+   "start": 28.0,
+   "end": 28.28
+  },
+  {
+   "id": "w75",
+   "text": "las",
+   "start": 28.28,
+   "end": 28.34
+  },
+  {
+   "id": "w76",
+   "text": "hojas",
+   "start": 28.34,
+   "end": 28.58
+  },
+  {
+   "id": "w77",
+   "text": "se",
+   "start": 28.58,
+   "end": 28.82
+  },
+  {
+   "id": "w78",
+   "text": "atreven",
+   "start": 28.82,
+   "end": 29.3
+  },
+  {
+   "id": "w79",
+   "text": "a",
+   "start": 29.3,
+   "end": 29.44
+  },
+  {
+   "id": "w80",
+   "text": "caer.",
+   "start": 29.44,
+   "end": 29.82
+  },
+  {
+   "id": "w81",
+   "text": "El",
+   "start": 30.18,
+   "end": 30.48
+  },
+  {
+   "id": "w82",
+   "text": "niño",
+   "start": 30.48,
+   "end": 30.72
+  },
+  {
+   "id": "w83",
+   "text": "se",
+   "start": 30.72,
+   "end": 30.94
+  },
+  {
+   "id": "w84",
+   "text": "quedó",
+   "start": 30.94,
+   "end": 31.24
+  },
+  {
+   "id": "w85",
+   "text": "a",
+   "start": 31.24,
+   "end": 31.34
+  },
+  {
+   "id": "w86",
+   "text": "mitad",
+   "start": 31.34,
+   "end": 31.6
+  },
+  {
+   "id": "w87",
+   "text": "de",
+   "start": 31.6,
+   "end": 31.94
+  },
+  {
+   "id": "w88",
+   "text": "su",
+   "start": 31.94,
+   "end": 32.06
+  },
+  {
+   "id": "w89",
+   "text": "patada.",
+   "start": 32.06,
+   "end": 32.48
+  },
+  {
+   "id": "w90",
+   "text": "El",
+   "start": 32.94,
+   "end": 33.08
+  },
+  {
+   "id": "w91",
+   "text": "balón",
+   "start": 33.08,
+   "end": 33.4
+  },
+  {
+   "id": "w92",
+   "text": "sigue",
+   "start": 33.4,
+   "end": 33.82
+  },
+  {
+   "id": "w93",
+   "text": "suspendido",
+   "start": 33.82,
+   "end": 34.62
+  },
+  {
+   "id": "w94",
+   "text": "en",
+   "start": 34.62,
+   "end": 34.78
+  },
+  {
+   "id": "w95",
+   "text": "el",
+   "start": 34.78,
+   "end": 34.92
+  },
+  {
+   "id": "w96",
+   "text": "aire",
+   "start": 34.92,
+   "end": 35.14
+  },
+  {
+   "id": "w97",
+   "text": "y",
+   "start": 35.14,
+   "end": 35.52
+  },
+  {
+   "id": "w98",
+   "text": "las",
+   "start": 35.52,
+   "end": 35.7
+  },
+  {
+   "id": "w99",
+   "text": "hojas,",
+   "start": 35.7,
+   "end": 36.14
+  },
+  {
+   "id": "w100",
+   "text": "congeladas",
+   "start": 36.44,
+   "end": 37.24
+  },
+  {
+   "id": "w101",
+   "text": "a",
+   "start": 37.24,
+   "end": 37.46
+  },
+  {
+   "id": "w102",
+   "text": "su",
+   "start": 37.46,
+   "end": 37.58
+  },
+  {
+   "id": "w103",
+   "text": "alrededor.",
+   "start": 37.58,
+   "end": 37.98
+  },
+  {
+   "id": "w104",
+   "text": "Ni",
+   "start": 38.44,
+   "end": 38.72
+  },
+  {
+   "id": "w105",
+   "text": "el",
+   "start": 38.72,
+   "end": 38.9
+  },
+  {
+   "id": "w106",
+   "text": "viento",
+   "start": 38.9,
+   "end": 39.34
+  },
+  {
+   "id": "w107",
+   "text": "se",
+   "start": 39.34,
+   "end": 39.62
+  },
+  {
+   "id": "w108",
+   "text": "mueve.",
+   "start": 39.62,
+   "end": 39.98
+  },
+  {
+   "id": "w109",
+   "text": "El",
+   "start": 40.32,
+   "end": 40.48
+  },
+  {
+   "id": "w110",
+   "text": "reloj",
+   "start": 40.48,
+   "end": 40.82
+  },
+  {
+   "id": "w111",
+   "text": "marca",
+   "start": 40.82,
+   "end": 41.1
+  },
+  {
+   "id": "w112",
+   "text": "las",
+   "start": 41.1,
+   "end": 41.34
+  },
+  {
+   "id": "w113",
+   "text": "ocho",
+   "start": 41.34,
+   "end": 41.7
+  },
+  {
+   "id": "w114",
+   "text": "y",
+   "start": 41.7,
+   "end": 41.98
+  },
+  {
+   "id": "w115",
+   "text": "se",
+   "start": 41.98,
+   "end": 42.18
+  },
+  {
+   "id": "w116",
+   "text": "queda",
+   "start": 42.18,
+   "end": 42.5
+  },
+  {
+   "id": "w117",
+   "text": "ahí,",
+   "start": 42.5,
+   "end": 43.0
+  },
+  {
+   "id": "w118",
+   "text": "clavado,",
+   "start": 43.4,
+   "end": 43.96
+  },
+  {
+   "id": "w119",
+   "text": "ni",
+   "start": 44.32,
+   "end": 44.44
+  },
+  {
+   "id": "w120",
+   "text": "un",
+   "start": 44.44,
+   "end": 44.64
+  },
+  {
+   "id": "w121",
+   "text": "segundo",
+   "start": 44.64,
+   "end": 45.1
+  },
+  {
+   "id": "w122",
+   "text": "más.",
+   "start": 45.1,
+   "end": 45.44
+  },
+  {
+   "id": "w123",
+   "text": "Mira",
+   "start": 45.72,
+   "end": 45.92
+  },
+  {
+   "id": "w124",
+   "text": "las",
+   "start": 45.92,
+   "end": 46.18
+  },
+  {
+   "id": "w125",
+   "text": "agujas,",
+   "start": 46.18,
+   "end": 46.68
+  },
+  {
+   "id": "w126",
+   "text": "no",
+   "start": 46.92,
+   "end": 47.12
+  },
+  {
+   "id": "w127",
+   "text": "piensan",
+   "start": 47.12,
+   "end": 47.72
+  },
+  {
+   "id": "w128",
+   "text": "moverse",
+   "start": 47.72,
+   "end": 48.12
+  },
+  {
+   "id": "w129",
+   "text": "y",
+   "start": 48.12,
+   "end": 48.56
+  },
+  {
+   "id": "w130",
+   "text": "esa",
+   "start": 48.56,
+   "end": 48.78
+  },
+  {
+   "id": "w131",
+   "text": "campana",
+   "start": 48.78,
+   "end": 49.24
+  },
+  {
+   "id": "w132",
+   "text": "no",
+   "start": 49.24,
+   "end": 49.62
+  },
+  {
+   "id": "w133",
+   "text": "va",
+   "start": 49.62,
+   "end": 49.82
+  },
+  {
+   "id": "w134",
+   "text": "a",
+   "start": 49.82,
+   "end": 49.92
+  },
+  {
+   "id": "w135",
+   "text": "sonar",
+   "start": 49.92,
+   "end": 50.22
+  },
+  {
+   "id": "w136",
+   "text": "sola,",
+   "start": 50.22,
+   "end": 50.52
+  },
+  {
+   "id": "w137",
+   "text": "pero",
+   "start": 50.74,
+   "end": 50.94
+  },
+  {
+   "id": "w138",
+   "text": "algo",
+   "start": 50.94,
+   "end": 51.3
+  },
+  {
+   "id": "w139",
+   "text": "se",
+   "start": 51.3,
+   "end": 51.56
+  },
+  {
+   "id": "w140",
+   "text": "mueve",
+   "start": 51.56,
+   "end": 52.0
+  },
+  {
+   "id": "w141",
+   "text": "entre",
+   "start": 52.0,
+   "end": 52.28
+  },
+  {
+   "id": "w142",
+   "text": "la",
+   "start": 52.28,
+   "end": 52.46
+  },
+  {
+   "id": "w143",
+   "text": "gente,",
+   "start": 52.46,
+   "end": 52.78
+  },
+  {
+   "id": "w144",
+   "text": "una",
+   "start": 53.06,
+   "end": 53.3
+  },
+  {
+   "id": "w145",
+   "text": "luz.",
+   "start": 53.3,
+   "end": 53.66
+  },
+  {
+   "id": "w146",
+   "text": "Alguien",
+   "start": 53.92,
+   "end": 54.36
+  },
+  {
+   "id": "w147",
+   "text": "sigue",
+   "start": 54.36,
+   "end": 54.74
+  },
+  {
+   "id": "w148",
+   "text": "vivo",
+   "start": 54.74,
+   "end": 55.16
+  },
+  {
+   "id": "w149",
+   "text": "en",
+   "start": 55.16,
+   "end": 55.36
+  },
+  {
+   "id": "w150",
+   "text": "este",
+   "start": 55.36,
+   "end": 55.6
+  },
+  {
+   "id": "w151",
+   "text": "pueblo.",
+   "start": 55.6,
+   "end": 55.98
+  },
+  {
+   "id": "w152",
+   "text": "Ese",
+   "start": 56.26,
+   "end": 56.64
+  },
+  {
+   "id": "w153",
+   "text": "eres",
+   "start": 56.64,
+   "end": 57.14
+  },
+  {
+   "id": "w154",
+   "text": "tú.",
+   "start": 57.14,
+   "end": 57.5
+  },
+  {
+   "id": "w155",
+   "text": "Sólo",
+   "start": 57.88,
+   "end": 58.22
+  },
+  {
+   "id": "w156",
+   "text": "tú",
+   "start": 58.22,
+   "end": 58.48
+  },
+  {
+   "id": "w157",
+   "text": "puedes",
+   "start": 58.48,
+   "end": 58.92
+  },
+  {
+   "id": "w158",
+   "text": "moverte.",
+   "start": 58.92,
+   "end": 59.48
+  },
+  {
+   "id": "w159",
+   "text": "Y",
+   "start": 60.02,
+   "end": 60.14
+  },
+  {
+   "id": "w160",
+   "text": "tienes",
+   "start": 60.14,
+   "end": 60.52
+  },
+  {
+   "id": "w161",
+   "text": "diez",
+   "start": 60.52,
+   "end": 60.94
+  },
+  {
+   "id": "w162",
+   "text": "segundos.",
+   "start": 60.94,
+   "end": 61.4
+  },
+  {
+   "id": "w163",
+   "text": "Rompe",
+   "start": 61.8,
+   "end": 62.22
+  },
+  {
+   "id": "w164",
+   "text": "la",
+   "start": 62.22,
+   "end": 62.34
+  },
+  {
+   "id": "w165",
+   "text": "regla.",
+   "start": 62.34,
+   "end": 62.68
+  },
+  {
+   "id": "w166",
+   "text": "Corre.",
+   "start": 62.88,
+   "end": 63.2
+  },
+  {
+   "id": "w167",
+   "text": "No",
+   "start": 63.48,
+   "end": 63.58
+  },
+  {
+   "id": "w168",
+   "text": "mires",
+   "start": 63.58,
+   "end": 63.88
+  },
+  {
+   "id": "w169",
+   "text": "atrás.",
+   "start": 63.88,
+   "end": 64.14
+  },
+  {
+   "id": "w170",
+   "text": "Sube",
+   "start": 64.4,
+   "end": 64.58
+  },
+  {
+   "id": "w171",
+   "text": "a",
+   "start": 64.58,
+   "end": 64.68
+  },
+  {
+   "id": "w172",
+   "text": "la",
+   "start": 64.68,
+   "end": 64.76
+  },
+  {
+   "id": "w173",
+   "text": "torre.",
+   "start": 64.76,
+   "end": 65.1
+  },
+  {
+   "id": "w174",
+   "text": "Toca",
+   "start": 65.28,
+   "end": 65.5
+  },
+  {
+   "id": "w175",
+   "text": "la",
+   "start": 65.5,
+   "end": 65.64
+  },
+  {
+   "id": "w176",
+   "text": "campana.",
+   "start": 65.64,
+   "end": 66.06
+  },
+  {
+   "id": "w177",
+   "text": "Antes",
+   "start": 66.34,
+   "end": 66.72
+  },
+  {
+   "id": "w178",
+   "text": "de",
+   "start": 66.72,
+   "end": 66.92
+  },
+  {
+   "id": "w179",
+   "text": "que",
+   "start": 66.92,
+   "end": 67.02
+  },
+  {
+   "id": "w180",
+   "text": "llegue",
+   "start": 67.02,
+   "end": 67.4
+  },
+  {
+   "id": "w181",
+   "text": "a",
+   "start": 67.4,
+   "end": 67.56
+  },
+  {
+   "id": "w182",
+   "text": "cero.",
+   "start": 67.56,
+   "end": 67.8
+  },
+  {
+   "id": "w183",
+   "text": "Ya",
+   "start": 68.58,
+   "end": 68.92
+  },
+  {
+   "id": "w184",
+   "text": "casi",
+   "start": 68.92,
+   "end": 69.34
+  },
+  {
+   "id": "w185",
+   "text": "la",
+   "start": 69.34,
+   "end": 69.54
+  },
+  {
+   "id": "w186",
+   "text": "tiene.",
+   "start": 69.54,
+   "end": 69.78
+  },
+  {
+   "id": "w187",
+   "text": "Ahora.",
+   "start": 70.74,
+   "end": 71.08
+  },
+  {
+   "id": "w188",
+   "text": "Libres.",
+   "start": 72.47,
+   "end": 73.05
+  },
+  {
+   "id": "w189",
+   "text": "La",
+   "start": 73.57,
+   "end": 73.75
+  },
+  {
+   "id": "w190",
+   "text": "campana",
+   "start": 73.75,
+   "end": 74.23
+  },
+  {
+   "id": "w191",
+   "text": "suena",
+   "start": 74.23,
+   "end": 74.67
+  },
+  {
+   "id": "w192",
+   "text": "y",
+   "start": 74.67,
+   "end": 74.85
+  },
+  {
+   "id": "w193",
+   "text": "el",
+   "start": 74.85,
+   "end": 74.99
+  },
+  {
+   "id": "w194",
+   "text": "pueblo",
+   "start": 74.99,
+   "end": 75.35
+  },
+  {
+   "id": "w195",
+   "text": "despierta,",
+   "start": 75.35,
+   "end": 76.05
+  },
+  {
+   "id": "w196",
+   "text": "pero",
+   "start": 76.25,
+   "end": 76.43
+  },
+  {
+   "id": "w197",
+   "text": "no",
+   "start": 76.43,
+   "end": 76.69
+  },
+  {
+   "id": "w198",
+   "text": "vuelven",
+   "start": 76.69,
+   "end": 77.15
+  },
+  {
+   "id": "w199",
+   "text": "a",
+   "start": 77.15,
+   "end": 77.27
+  },
+  {
+   "id": "w200",
+   "text": "lo",
+   "start": 77.27,
+   "end": 77.37
+  },
+  {
+   "id": "w201",
+   "text": "que",
+   "start": 77.37,
+   "end": 77.47
+  },
+  {
+   "id": "w202",
+   "text": "estaban",
+   "start": 77.47,
+   "end": 77.81
+  },
+  {
+   "id": "w203",
+   "text": "haciendo.",
+   "start": 77.81,
+   "end": 78.11
+  },
+  {
+   "id": "w204",
+   "text": "Se",
+   "start": 79.08,
+   "end": 79.36
+  },
+  {
+   "id": "w205",
+   "text": "giran.",
+   "start": 79.36,
+   "end": 79.84
+  },
+  {
+   "id": "w206",
+   "text": "Todos",
+   "start": 80.0,
+   "end": 80.26
+  },
+  {
+   "id": "w207",
+   "text": "te",
+   "start": 80.26,
+   "end": 80.6
+  },
+  {
+   "id": "w208",
+   "text": "miran",
+   "start": 80.6,
+   "end": 81.08
+  },
+  {
+   "id": "w209",
+   "text": "a",
+   "start": 81.08,
+   "end": 81.2
+  },
+  {
+   "id": "w210",
+   "text": "ti",
+   "start": 81.2,
+   "end": 81.38
+  },
+  {
+   "id": "w211",
+   "text": "y",
+   "start": 81.38,
+   "end": 81.74
+  },
+  {
+   "id": "w212",
+   "text": "no",
+   "start": 81.74,
+   "end": 82.02
+  },
+  {
+   "id": "w213",
+   "text": "parpadean.",
+   "start": 82.02,
+   "end": 82.78
+  },
+  {
+   "id": "w214",
+   "text": "mañana",
+   "start": 83.29,
+   "end": 84.51
+  },
+  {
+   "id": "w215",
+   "text": "a",
+   "start": 84.51,
+   "end": 85.01
+  },
+  {
+   "id": "w216",
+   "text": "las",
+   "start": 85.01,
+   "end": 85.11
+  },
+  {
+   "id": "w217",
+   "text": "ocho",
+   "start": 85.11,
+   "end": 85.51
+  },
+  {
+   "id": "w218",
+   "text": "en",
+   "start": 85.51,
+   "end": 85.59
+  },
+  {
+   "id": "w219",
+   "text": "punto",
+   "start": 85.59,
+   "end": 85.93
+  },
+  {
+   "id": "w220",
+   "text": "te",
+   "start": 85.93,
+   "end": 86.43
+  },
+  {
+   "id": "w221",
+   "text": "estarán",
+   "start": 86.43,
+   "end": 86.93
+  },
+  {
+   "id": "w222",
+   "text": "esperando",
+   "start": 86.93,
+   "end": 87.21
+  },
+  {
+   "id": "w223",
+   "text": "y",
+   "start": 87.21,
+   "end": 87.71
+  },
+  {
+   "id": "w224",
+   "text": "esta",
+   "start": 87.71,
+   "end": 88.05
+  },
+  {
+   "id": "w225",
+   "text": "vez",
+   "start": 88.05,
+   "end": 88.33
+  },
+  {
+   "id": "w226",
+   "text": "vas",
+   "start": 88.33,
+   "end": 89.33
+  },
+  {
+   "id": "w227",
+   "text": "a",
+   "start": 89.33,
+   "end": 89.53
+  },
+  {
+   "id": "w228",
+   "text": "volver",
+   "start": 89.53,
+   "end": 89.75
+  }
+ ],
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 6.84,
+   "text": "En este pueblo, a las 8 en punto, todo se congelan, nadie se mueve, ni una sola persona, ni una"
+  },
+  {
+   "start": 6.84,
+   "end": 13.38,
+   "text": "mano se levanta, ni un pie da un paso, todos se quedan quietos, 10 segundos exactos, siempre"
+  },
+  {
+   "start": 13.38,
+   "end": 14.18,
+   "text": "empieza igual."
+  },
+  {
+   "start": 14.56,
+   "end": 21.42,
+   "text": "Las 8 en punto, el tiempo se detiene, todo el pueblo atrapado en un instante, mira la"
+  },
+  {
+   "start": 21.42,
+   "end": 28.28,
+   "text": "calle, nadie se mueve, la del puesto a medio saludo y aquel a mitad de un paso, ni las"
+  },
+  {
+   "start": 28.28,
+   "end": 34.62,
+   "text": "las hojas se atreven a caer. El niño se quedó a mitad de su patada. El balón sigue suspendido"
+  },
+  {
+   "start": 34.62,
+   "end": 41.34,
+   "text": "en el aire y las hojas, congeladas a su alrededor. Ni el viento se mueve. El reloj marca las"
+  },
+  {
+   "start": 41.34,
+   "end": 48.12,
+   "text": "ocho y se queda ahí, clavado, ni un segundo más. Mira las agujas, no piensan moverse"
+  },
+  {
+   "start": 48.12,
+   "end": 54.36,
+   "text": "y esa campana no va a sonar sola, pero algo se mueve entre la gente, una luz. Alguien"
+  },
+  {
+   "start": 54.36,
+   "end": 61.4,
+   "text": "sigue vivo en este pueblo. Ese eres tú. Sólo tú puedes moverte. Y tienes diez segundos."
+  },
+  {
+   "start": 61.8,
+   "end": 67.02,
+   "text": "Rompe la regla. Corre. No mires atrás. Sube a la torre. Toca la campana. Antes de que"
+  },
+  {
+   "start": 67.02,
+   "end": 76.05,
+   "text": "llegue a cero. Ya casi la tiene. Ahora. Libres. La campana suena y el pueblo despierta,"
+  },
+  {
+   "start": 76.25,
+   "end": 82.78,
+   "text": "pero no vuelven a lo que estaban haciendo. Se giran. Todos te miran a ti y no parpadean."
+  },
+  {
+   "start": 83.29,
+   "end": 89.75,
+   "text": "mañana a las ocho en punto te estarán esperando y esta vez vas a volver"
+  }
+ ]
+}
