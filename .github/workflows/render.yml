@@ -1,0 +1,401 @@
+# Render en la nube con 20 workers en paralelo y subida final a MyAirBridge.
+# No usa R2 ni artifacts: el proyecto vive en la carpeta proj/ del repo y cada
+# worker lo obtiene con actions/checkout. La release temporal solo pasa trozos MP4.
+
+name: Video Renderer
+
+on:
+  workflow_dispatch:
+    inputs:
+      chunks:
+        description: "Numero de trozos (20 = 20 workers a la vez)"
+        required: true
+        default: "20"
+      quality:
+        description: "Calidad: draft, looks o delivery"
+        required: true
+        default: "looks"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: render-nube
+  cancel-in-progress: false
+
+env:
+  HF: hyperframes@0.10.66
+  QUALITY: ${{ inputs.quality }}
+
+jobs:
+  preparar:
+    name: Preparar proyecto y trozos
+    runs-on: ubuntu-latest
+    outputs:
+      parts: ${{ steps.plan.outputs.parts }}
+    steps:
+      - name: Calcular trozos
+        id: plan
+        run: |
+          node - "${{ inputs.chunks }}" >> "$GITHUB_OUTPUT" <<'NODE'
+          const n = Number(process.argv[2]);
+          if (!Number.isInteger(n) || n < 1 || n > 40) { console.error("chunks no valido"); process.exit(1); }
+          console.log("parts=" + JSON.stringify(Array.from({ length: n }, (_, i) => i + 1)));
+          NODE
+      - name: Crear release temporal
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          TAG="run-${{ github.run_id }}"
+          gh release delete "$TAG" -y --cleanup-tag >/dev/null 2>&1 || true
+          gh release create "$TAG" --title "Render ${{ github.run_id }}" --notes "Trozos temporales del render" --prerelease
+          echo "Release temporal creada: $TAG"
+
+  render:
+    name: Trozo ${{ matrix.part }}
+    needs: preparar
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        part: ${{ fromJSON(needs.preparar.outputs.parts) }}
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/checkout@v4
+
+      - name: Instalar FFmpeg y librerias de Chrome
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends \
+            ffmpeg libnss3 libgbm1 libasound2t64 libxkbcommon0 libatk1.0-0 \
+            libatk-bridge2.0-0 libcups2 libxcomposite1 libxdamage1 libxfixes3 \
+            libxrandr2 libpango-1.0-0 libcairo2
+
+      - name: Descargar Chrome de HyperFrames
+        run: npx --yes $HF browser ensure
+
+      - name: Calcular inicio y fin del trozo
+        run: |
+          node - "${{ matrix.part }}" "${{ inputs.chunks }}" >> "$GITHUB_ENV" <<'NODE'
+          const fs = require("fs");
+          const part = Number(process.argv[2]);
+          const chunks = Number(process.argv[3]);
+          const html = fs.readFileSync("proj/index.html", "utf8");
+          const tag = (html.match(/<[^>]*id=["']root["'][^>]*>/) || [])[0] || "";
+          const num = (name, dflt) => {
+            const m = tag.match(new RegExp(name + '=["\']([^"\']+)["\']'));
+            return m ? parseFloat(m[1]) : dflt;
+          };
+          const duration = num("data-duration", NaN);
+          const fps = num("data-fps", 30);
+          if (!Number.isFinite(duration)) { console.error("sin data-duration"); process.exit(1); }
+          const total = Math.round(duration * fps);
+          const f0 = Math.round(((part - 1) * total) / chunks);
+          const f1 = Math.round((part * total) / chunks);
+          console.log("FPS=" + fps);
+          console.log("START=" + (f0 / fps).toFixed(6));
+          console.log("END=" + (f1 / fps).toFixed(6));
+          console.log("FRAMES=" + (f1 - f0));
+          console.log("PART=" + String(part).padStart(2, "0"));
+          NODE
+          echo "Trozo $PART: $START s -> $END s ($FRAMES fotogramas, $FPS fps)"
+
+      - name: Renderizar trozo ${{ matrix.part }}
+        run: |
+          cd proj
+          npx --yes "$HF" render . --start "$START" --end "$END" --quality "$QUALITY" -o "part-$PART.mp4"
+          ls -la "part-$PART.mp4"
+          ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height,avg_frame_rate,nb_frames:format=duration -of default=nw=1 "part-$PART.mp4"
+          GOT=$(ffprobe -v error -select_streams v:0 -show_entries stream=nb_frames -of csv=p=0 "part-$PART.mp4")
+          echo "fotogramas=$GOT esperados=$FRAMES"
+          test "$GOT" = "$FRAMES"
+
+      - name: Subir trozo a la release temporal
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release upload "run-${{ github.run_id }}" "proj/part-$PART.mp4" --clobber
+          echo "Trozo $PART subido a la release run-${{ github.run_id }}"
+
+  unir:
+    name: Unir trozos y subir a MyAirBridge
+    needs: [preparar, render]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Instalar FFmpeg y librerias de Chrome
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends \
+            ffmpeg libnss3 libgbm1 libasound2t64 libxkbcommon0 libatk1.0-0 \
+            libatk-bridge2.0-0 libcups2 libxcomposite1 libxdamage1 libxfixes3 \
+            libxrandr2 libpango-1.0-0 libcairo2
+
+      - name: Descargar los trozos de la release temporal
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          mkdir -p parts
+          gh release download "run-${{ github.run_id }}" --pattern "part-*.mp4" --dir parts
+          ls -la parts
+
+      - name: Unir con FFmpeg y comprobar
+        run: |
+          ls -la parts
+          COUNT=$(ls parts/part-*.mp4 | wc -l | tr -d ' ')
+          echo "trozos descargados: $COUNT (esperados ${{ inputs.chunks }})"
+          test "$COUNT" = "${{ inputs.chunks }}"
+          cd parts
+          for f in part-*.mp4; do echo "file '$f'"; done > concat.txt
+          cat concat.txt
+          ffmpeg -y -hide_banner -loglevel error -f concat -safe 0 -i concat.txt -c copy -movflags +faststart ../final.mp4
+          cd ..
+          ls -la final.mp4
+          ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height,avg_frame_rate,nb_frames:format=duration,size -of default=nw=1 final.mp4
+          FRAMES=$(ffprobe -v error -select_streams v:0 -show_entries stream=nb_frames -of csv=p=0 final.mp4)
+          echo "fotogramas finales: $FRAMES (esperados 2700)"
+          test "$FRAMES" = "2700"
+
+      - name: Guardar final.mp4 en la release (respaldo)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release upload "run-${{ github.run_id }}" final.mp4 --clobber
+          echo "Respaldo directo: ${{ github.server_url }}/${{ github.repository }}/releases/download/run-${{ github.run_id }}/final.mp4" >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Subir final.mp4 a MyAirBridge
+        run: |
+          npm i playwright-core --no-audit --no-fund
+          cat > mab-upload.mjs <<'MABSCRIPT'
+          #!/usr/bin/env node
+          /**
+           * mab-upload.mjs ÔÇö Sube un archivo a MyAirBridge sin cuenta y saca el enlace de descarga.
+           *
+           * Uso:  node mab-upload.mjs <archivo> [--chrome <ruta chrome>]
+           * Salida: una linea "MAB_LINK=https://mab.to/t/..." y el enlace tambien en mab-link.txt
+           *
+           * Usa Chrome del sistema con playwright-core (no descarga navegador).
+           * Variables: CHROME_PATH (ruta de Chrome/Chromium), MAB_HEADLESS=0 para ver el navegador.
+           */
+          import fs from "node:fs";
+          import path from "node:path";
+          import { chromium } from "playwright-core";
+
+          const args = process.argv.slice(2);
+          const file = args.find((a) => !a.startsWith("--"));
+          if (!file) {
+            console.error("Falta el archivo a subir");
+            process.exit(1);
+          }
+          const fileAbs = path.resolve(file);
+          if (!fs.existsSync(fileAbs)) {
+            console.error("No existe " + fileAbs);
+            process.exit(1);
+          }
+          let chromePath = process.env.CHROME_PATH || "";
+          const iChrome = args.indexOf("--chrome");
+          if (iChrome >= 0) chromePath = args[iChrome + 1];
+
+          function findChrome() {
+            const cands = [
+              chromePath,
+              "/usr/bin/google-chrome",
+              "/usr/bin/google-chrome-stable",
+              "/usr/bin/chromium",
+              "/usr/bin/chromium-browser",
+              "C:/Program Files/Google/Chrome/Application/chrome.exe",
+              "C:/Program Files (x86)/Google/Chrome/Application/chrome.exe",
+              "C:/Program Files/BraveSoftware/Brave-Browser/Application/brave.exe",
+              "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+            ].filter(Boolean);
+            for (const c of cands) if (fs.existsSync(c)) return c;
+            return "";
+          }
+
+          const exe = findChrome();
+          const browser = await chromium.launch({
+            executablePath: exe || undefined,
+            headless: process.env.MAB_HEADLESS !== "0",
+            args: ["--no-sandbox", "--disable-dev-shm-usage"],
+          });
+          let code = 1;
+          try {
+            const ctx = await browser.newContext({ locale: "en-US", viewport: { width: 1920, height: 1080 } });
+            const page = await ctx.newPage();
+            page.setDefaultTimeout(60000);
+            console.log("[mab] abriendo myairbridge.com");
+            await page.goto("https://www.myairbridge.com/en/#!/", { waitUntil: "domcontentloaded" });
+            await page.waitForTimeout(4000);
+
+            // Aceptar avisos de terminos/cookies/personal data (puede haber varios).
+            for (let n = 0; n < 5; n++) {
+              const btn = page.getByText(/^\s*I agree\s*$/i).filter({ visible: true }).first();
+              const ok = await btn.isVisible().catch(() => false);
+              if (!ok) break;
+              await btn.click().catch(() => {});
+              console.log("[mab] aceptado aviso " + (n + 1));
+              await page.waitForTimeout(1500);
+            }
+
+            // Cerrar el aviso promocional que tapa la portada (si aparece; puede tardar
+            // en salir, asi que se espera a que no haya ninguno durante 3 s seguidos).
+            console.log("[mab] cerrando aviso promocional");
+            let calm = 0;
+            for (let n = 0; n < 20 && calm < 3; n++) {
+              const closed = await page
+                .evaluate(() => {
+                  let c = 0;
+                  document.querySelectorAll("div.close").forEach((e) => {
+                    if (e.offsetParent) {
+                      e.click();
+                      c++;
+                    }
+                  });
+                  return c;
+                })
+                .catch(() => 0);
+              calm = closed > 0 ? 0 : calm + 1;
+              await page.waitForTimeout(1000);
+            }
+
+            // Pulsar el boton lateral "Send files via link" por JS: funciona aunque la
+            // portada tenga el aviso promocional encima o el boton este oculto.
+            console.log("[mab] eligiendo 'Send files via link'");
+            await page.waitForTimeout(2000);
+            let chooser = null;
+            for (let n = 0; n < 3 && !chooser; n++) {
+              try {
+                const [fc] = await Promise.all([
+                  page.waitForEvent("filechooser", { timeout: 15000 }),
+                  page.evaluate(() => document.querySelector("a.button_send_link").click()),
+                ]);
+                chooser = fc;
+              } catch (e) {
+                console.log("[mab] reintento de boton " + (n + 1));
+                await page.waitForTimeout(1500);
+              }
+            }
+            if (!chooser) throw new Error("No se abrio el selector de archivo de MyAirBridge");
+            await chooser.setFiles(fileAbs);
+            console.log("[mab] archivo elegido: " + path.basename(fileAbs) + " (" + fs.statSync(fileAbs).size + " bytes)");
+
+            // Boton SEND (el de la cola de subida, no otro).
+            console.log("[mab] pulsando SEND");
+            let sent = false;
+            try {
+              const send = page.getByText(/^\s*SEND\s*$/i).last();
+              await send.waitFor({ state: "visible", timeout: 15000 });
+              await page.waitForTimeout(800);
+              await send.click();
+              sent = true;
+            } catch (e) {
+              console.log("[mab] SEND visible no encontrado; pulso por JS");
+            }
+            if (!sent) {
+              const have = await page
+                .waitForFunction(() => !!document.querySelector("a.send.button"), null, { timeout: 30000 })
+                .then(() => true)
+                .catch(() => false);
+              if (!have) throw new Error("No aparecio el boton SEND de MyAirBridge");
+              await page.evaluate(() => document.querySelector("a.send.button").click());
+            }
+            console.log("[mab] subiendo...");
+
+            // El enlace aparece en un campo de solo lectura con mab.to. Se sondea la pagina.
+            page.on("crash", () => console.log("[mab] la pestana se cayo (crash)"));
+            const findLink = () =>
+              page.evaluate(() => {
+                const vals = Array.from(document.querySelectorAll("input, textarea")).map((el) => el.value || "");
+                let hit = vals.find((v) => v.includes("mab.to"));
+                if (!hit) {
+                  const txt = document.body ? document.body.innerText || "" : "";
+                  const m = txt.match(/https?:\/\/mab\.to\/t\/[A-Za-z0-9]+\/[A-Za-z0-9]+/);
+                  if (m) hit = m[0];
+                }
+                return (hit || "").trim();
+              })
+              .catch(() => "");
+            let link = "";
+            const deadline = Date.now() + 240000;
+            let lastLog = 0;
+            while (Date.now() < deadline && !link) {
+              await page.waitForTimeout(2000).catch(() => {});
+              link = await findLink();
+              if (!link && Date.now() - lastLog > 30000) {
+                lastLog = Date.now();
+                console.log("[mab] esperando enlace...");
+              }
+            }
+            if (!link) {
+              await page.screenshot({ path: "mab-error.png" }).catch(() => {});
+              throw new Error("No se encontro el enlace mab.to en la pagina");
+            }
+            console.log("[mab] enlace provisional: " + link);
+
+            // MyAirBridge muestra el enlace antes de terminar (97 %). Hay que dejar el
+            // navegador abierto y esperar a que la transferencia este lista de verdad.
+            console.log("[mab] esperando a que la transferencia este lista...");
+            let ready = false;
+            const vdeadline = Date.now() + 300000;
+            let vp = null;
+            while (Date.now() < vdeadline && !ready) {
+              if (!vp || vp.isClosed()) vp = await ctx.newPage();
+              try {
+                await vp.goto(link, { waitUntil: "domcontentloaded", timeout: 30000 });
+                for (let k = 0; k < 3; k++) {
+                  const b = vp.locator("text=/ESTOY DE ACUERDO|I agree/i").filter({ visible: true }).first();
+                  if (await b.isVisible().catch(() => false)) {
+                    await b.click().catch(() => {});
+                    await vp.waitForTimeout(800);
+                  } else break;
+                }
+                await vp.waitForTimeout(2000);
+                const t = (await vp.evaluate(() => document.body.innerText || "").catch(() => "")) || "";
+                if (/DESCARGA|DOWNLOAD/i.test(t) && !/CARGANDO|se est[aá] cargando|is loading/i.test(t)) ready = true;
+              } catch (e) {}
+              if (!ready) await page.waitForTimeout(3000).catch(() => {});
+            }
+            if (vp) await vp.close().catch(() => {});
+            if (!ready) {
+              await page.screenshot({ path: "mab-error.png" }).catch(() => {});
+              throw new Error("La transferencia no llego a estar lista: " + link);
+            }
+            console.log("[mab] transferencia lista");
+            console.log("[mab] subida completa");
+            console.log("MAB_LINK=" + link);
+            fs.writeFileSync("mab-link.txt", link + "\n");
+            code = 0;
+          } catch (err) {
+            console.error("[mab] ERROR: " + (err && err.message ? err.message : String(err)));
+            process.exitCode = 1;
+          } finally {
+            await Promise.race([browser.close().catch(() => {}), new Promise((r) => setTimeout(r, 8000))]);
+          }
+          if (code === 0) process.exit(0);
+          MABSCRIPT
+          node mab-upload.mjs final.mp4 2>&1 | tee mab.log
+          LINK=$(grep -o 'https://mab.to/t/[A-Za-z0-9]*/[A-Za-z0-9]*' mab.log | head -1)
+          test -n "$LINK"
+          echo "$LINK" > link.txt
+
+      - name: Borrar la release temporal y publicar el enlace
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release delete "run-${{ github.run_id }}" -y --cleanup-tag
+          LINK=$(cat link.txt)
+          echo "Video final en MyAirBridge: $LINK"
+          echo "### Video final en MyAirBridge: $LINK" >> "$GITHUB_STEP_SUMMARY"
